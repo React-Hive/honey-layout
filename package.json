@@ -1,6 +1,6 @@
 {
   "name": "@react-hive/honey-layout",
-  "version": "18.9.0",
+  "version": "19.0.0",
   "description": "React layout components with responsive, theme-aware style props (Box, Flex, Grid, List), plus popups, context menus and overlay management.",
   "keywords": [
     "react",
@@ -60,7 +60,7 @@
   ],
   "peerDependencies": {
     "@react-hive/honey-css": "^1.20.0",
-    "@react-hive/honey-style": "^8.0.0",
+    "@react-hive/honey-style": "^9.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

@@ -21,8 +21,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0(react@19.3.1)
       '@react-hive/honey-style':
-        specifier: ^8.0.0
-        version: 8.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        specifier: ^9.0.0
+        version: 9.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@react-hive/honey-utils':
         specifier: 5.3.0
         version: 5.3.0
@@ -707,8 +707,8 @@ packages:
     peerDependencies:
       react: ^19.0.0
 
-  '@react-hive/honey-style@8.5.0':
-    resolution: {integrity: sha512-+nmdpMEOO578IQlvCkI2CyzTFaeDhKN7iBcQrbc76SzDGD2PZ5F6etmejd4lI3nvsW8EJ1ofvdwLeo2crSnS+Q==}
+  '@react-hive/honey-style@9.0.0':
+    resolution: {integrity: sha512-azJi8BYBTbK3AB8IxuDR+rjnES5GhVXfYA/M+TxelbVfoig+eOSeXipyHnwkXkkhtsQ7oVDLgFGvPTfx+6Uovg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -4177,7 +4177,7 @@ snapshots:
       lodash.throttle: 4.1.1
       react: 19.3.1
 
-  '@react-hive/honey-style@8.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@react-hive/honey-style@9.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@react-hive/honey-css': 1.22.0
       '@react-hive/honey-utils': 5.3.0

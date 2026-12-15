@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - '@react-hive/honey-css@1.22.0'
-  - '@react-hive/honey-style@8.5.0'
+  - '@react-hive/honey-style@9.0.0'
