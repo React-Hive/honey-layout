@@ -58,5 +58,8 @@ export const HoneyLazyContent = ({
     };
   }, [mount, alwaysMounted, unmountDelay]);
 
+  // After the effect above, whose cleanup starts the timer as the component unmounts while open
+  useLayoutEffect(() => () => clearTimeout(mountContentTimeoutIdRef.current), []);
+
   return isMountContent ? children : null;
 };

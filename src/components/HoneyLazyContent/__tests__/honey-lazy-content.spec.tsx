@@ -77,4 +77,29 @@ describe('[HoneyLazyContent]: basic behavior', () => {
 
     vitest.useRealTimers();
   });
+
+  it.each([true, false])(
+    'should leave no timer behind when it is unmounted with `mount` %s',
+    lastMount => {
+      vitest.useFakeTimers();
+
+      const { rerender, unmount } = render(
+        <HoneyLazyContent mount={true} unmountDelay={100}>
+          <div>Any content</div>
+        </HoneyLazyContent>,
+      );
+
+      rerender(
+        <HoneyLazyContent mount={lastMount} unmountDelay={100}>
+          <div>Any content</div>
+        </HoneyLazyContent>,
+      );
+
+      unmount();
+
+      expect(vitest.getTimerCount()).toBe(0);
+
+      vitest.useRealTimers();
+    },
+  );
 });
