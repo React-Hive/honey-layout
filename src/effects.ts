@@ -67,13 +67,10 @@ export const honeyVisibilityTransitionEffect: HoneyEffect<
         Array.isArray(timingFunction) ? timingFunction.join(', ') : timingFunction
       };
 
-      ${
-        activeClassName &&
-        css`
-          &.${activeClassName} {
-            opacity: 1;
-            visibility: visible;
-          }
-        `
+      @honey-if (${activeClassName}) {
+        &.${activeClassName} {
+          opacity: 1;
+          visibility: visible;
+        }
       }
     `;
