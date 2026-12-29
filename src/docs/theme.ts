@@ -6,6 +6,7 @@ export const theme: HoneyTheme = {
     sm: 768,
     md: 992,
     lg: 1200,
+    xl: 1440,
   },
   container: {
     maxWidth: '1450px',
