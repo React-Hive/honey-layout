@@ -50,7 +50,7 @@ describe('[useHoneyOverlay]: basic behavior', () => {
   });
 
   it('should call `onKeyUp` handler with "Space" key code when the key is pressed', () => {
-    const keyUpSpy = vitest.fn((keyCode: HoneyKeyboardEventCode) => {});
+    const keyUpSpy = vitest.fn((_keyCode: HoneyKeyboardEventCode) => {});
 
     const OverlayConsumer = () => {
       useHoneyOverlay('test-overlay-id', {

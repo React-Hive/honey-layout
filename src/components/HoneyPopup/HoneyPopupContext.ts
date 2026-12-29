@@ -6,6 +6,7 @@ export interface HoneyPopupContextValue<Context, Reference extends ReferenceType
   floatingContext: FloatingContext<Reference>;
 }
 
+// oxlint-disable-next-line typescript/no-explicit-any -- one context holds popups of every context and reference type
 export const HoneyPopupContext = createContext<HoneyPopupContextValue<any, any> | undefined>(
   undefined,
 );

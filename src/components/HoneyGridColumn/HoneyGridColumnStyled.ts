@@ -62,12 +62,14 @@ export const HoneyGridColumnStyled = styled<HoneyGridColumnStyledProps>(HoneyFle
     return css`
       flex-basis: ${columnWidth};
 
-      ${applyMaxWidth &&
-      css`
-        @honey-media (${applyMaxWidth}:up) {
-          max-width: ${columnWidth};
-        }
-      `}
+      ${
+        applyMaxWidth &&
+        css`
+          @honey-media (${applyMaxWidth}:up) {
+            max-width: ${columnWidth};
+          }
+        `
+      }
     `;
   }}
 `;

@@ -7,11 +7,11 @@ import { HoneyBox, HoneyFlex, HoneyPopup } from '../../../components';
 const PopupContent = () => {
   const { resolveSpacing } = useHoneyStyle();
 
-  const [length, setLength] = useState(3);
+  const [length, _setLength] = useState(3);
 
   useEffect(() => {
     setTimeout(() => {
-      // setLength(15);
+      // _setLength(15);
     }, 1500);
   }, []);
 

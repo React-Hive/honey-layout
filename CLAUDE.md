@@ -20,18 +20,19 @@ pnpm test --watch           # watch mode
 pnpm test src/components/HoneyBox/__tests__/honey-box.spec.tsx   # single file
 pnpm test -t "should expose the overlay instance when it is active"  # single test by name
 pnpm typecheck              # tsc --noEmit over src, __tests__ included
-pnpm build:lib              # webpack -> dist (ESM + CJS + dev CJS), used by prepublishOnly
-pnpm build:docs             # static docs bundle (Netlify)
+pnpm lint                   # oxlint
+pnpm format                 # oxfmt, writes; `pnpm format:check` only reports
+pnpm build:lib              # vite + tsc -> dist (ESM + CJS + dev CJS + declarations), used by prepublishOnly
+pnpm build:docs             # static docs site -> dist too, which Netlify publishes
 pnpm diagnostics            # tsc --extendedDiagnostics over tsconfig.build.json -> diagnostics/latest.json
 pnpm clean                  # rm -rf dist coverage
 ```
 
-There is **no `lint` script** — run ESLint directly: `pnpm exec eslint .`. Note that the tree is *not*
-currently lint-clean (~11 pre-existing errors, mostly unused vars in `src/docs/pages/examples/` plus one in
-`helpers/helpers.ts`); lint is not wired into CI or the pre-commit hook, so do not assume a clean baseline.
+`.oxlintrc.json` names every rule and turns the categories off, so an upgrade of Oxlint brings none of its own. The
+tree is lint-clean, but nothing runs the lint or the format check: not CI, the pre-commit hook or a release.
 
-There is **no `typecheck` script** — `pnpm diagnostics` is the de-facto type check (it runs a full `tsc` build);
-the husky `pre-commit` hook runs it and stages `diagnostics/`.
+The husky `pre-commit` hook runs `pnpm diagnostics` and stages `diagnostics/`. TypeScript is 7, the native compiler,
+whose metrics differ from those of the commits made with 6.
 
 ## Release flow
 
@@ -49,12 +50,14 @@ The `package.json` version bump is part of that same commit.
 
 ### Build outputs and what is bundled
 
-`webpack.config.mjs` emits three bundles from `src/index.ts`: `index.mjs` (ESM), `index.cjs` (CJS), and
-`index.dev.cjs` (development CJS, wired through the `development` condition in `package.json#exports`). Only
-`react`, `react/jsx-runtime`, `react-dom` and `@react-hive/honey-style` are webpack `externals` — everything else,
+`vite.config.ts` emits three bundles from `src/index.ts` in two runs, in this order: `vite build` empties `dist` and
+writes `index.mjs` (ESM) and `index.cjs` (CJS), then `vite build --mode development` adds `index.dev.cjs`
+(development CJS, wired through the `development` condition in `package.json#exports`). Vite checks no types: the
+`tsc --project tsconfig.build.json` step after it does, and writes the declarations. Only
+`react`, `react/jsx-runtime`, `react-dom` and `@react-hive/honey-style` are `external` — everything else,
 including `@floating-ui/*`, `@react-hive/honey-utils`, `@react-hive/honey-hooks`, and the lodash helpers, is
 **bundled into `dist`**. Keep this in mind when adding a dependency: it lands in the consumer's bundle unless it is
-also added to `externals` and to `peerDependencies`. An `externals` key matches that exact request only, so a
+also added to `external` and to `peerDependencies`. An `external` name matches that exact import only, so a
 subpath (`react/jsx-runtime`, `react-dom/client`) needs an entry of its own, or it is bundled with the copy of
 React it belongs to.
 
@@ -140,7 +143,7 @@ resize (mobile browsers fire one whenever their toolbar collapses on scroll). Be
 
 ### Docs app (`src/docs`)
 
-Not published. It imports the library through **relative source paths** (`../providers`, `../components`), so
+Not published to npm; `vite.docs.config.ts` serves and builds it. It imports the library through **relative source paths** (`../providers`, `../components`), so
 `pnpm start` is a live playground against the working tree — changes to `src` are reflected immediately. Pages are
 MDX files in `src/docs/pages/*.page.mdx`, registered in the `PAGES` array in `src/docs/constants.tsx`, which drives
 both the router and the sidebar menu. Runnable demos live in `src/docs/pages/examples/`. Adding a component
@@ -163,4 +166,5 @@ generally means adding a `.page.mdx` and a `PAGES` entry.
 - **Tests must wrap in `HoneyLayoutProvider`** with `themeMock` from `src/__mocks__`. Each spec defines its own
   local `customRender` helper — there is no shared test-utils module. `vitest` globals are enabled, so `describe`,
   `it`, `expect`, and `vitest` need no import.
-- Prettier: 100 columns, single quotes, semicolons, `arrowParens: "avoid"`.
+- Oxfmt (`.oxfmtrc.json`): 100 columns, single quotes, semicolons, `arrowParens: "avoid"`. Markdown and MDX are laid
+  out by hand and ignored.

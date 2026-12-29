@@ -23,15 +23,17 @@ const MenuStyled = styled<MenuStyledProps>('div')`
     background-color: ${theme.colors.neutral.charcoalGray};
     overflow: hidden auto;
 
-    ${open
-      ? css`
-          width: 300px;
-          padding: 16px;
-        `
-      : css`
-          width: 0;
-          padding: 0;
-        `};
+    ${
+      open
+        ? css`
+            width: 300px;
+            padding: 16px;
+          `
+        : css`
+            width: 0;
+            padding: 0;
+          `
+    };
 
     @honey-media (xs:down) {
       width: ${open && '100%'};

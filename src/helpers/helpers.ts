@@ -123,21 +123,22 @@ const matchCssProperties = <Props extends HoneyStyledBoxProps>(
  */
 export const createStyles =
   (breakpoint: HoneyBreakpointName): HoneyStyledFunction<HoneyStyledBoxProps> =>
-  ({ theme, ...props }) => css`
-    ${matchCssProperties(props, breakpoint).map(([prefixedPropertyName, propertyValue]) => {
-      const propertyName = prefixedPropertyName.slice(
-        HONEY_LAYOUT_CSS_PROPERTY_PREFIX.length,
-      ) as keyof CSS.Properties;
+  ({ theme: _theme, ...props }) =>
+    css`
+      ${matchCssProperties(props, breakpoint).map(([prefixedPropertyName, propertyValue]) => {
+        const propertyName = prefixedPropertyName.slice(
+          HONEY_LAYOUT_CSS_PROPERTY_PREFIX.length,
+        ) as keyof CSS.Properties;
 
-      return css`
-        ${camelToDashCase(propertyName)}: ${getCssPropertyValue(
-          propertyName,
-          propertyValue,
-          breakpoint,
-        )};
-      `;
-    })}
-  `;
+        return css`
+          ${camelToDashCase(propertyName)}: ${getCssPropertyValue(
+            propertyName,
+            propertyValue,
+            breakpoint,
+          )};
+        `;
+      })}
+    `;
 
 /**
  * Determines if any of the given properties include styles that require a media query

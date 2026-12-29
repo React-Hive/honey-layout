@@ -15,7 +15,9 @@ const Main = () => {
       <li>
         Screen State: <pre>{JSON.stringify(screenState, null, 2)}</pre>
       </li>
-      <li>resolveColor('neutral.charcoalDark') // {resolveColor('neutral.charcoalDark')}</li>
+      <li>
+        resolveColor(&apos;neutral.charcoalDark&apos;) // {resolveColor('neutral.charcoalDark')}
+      </li>
       <li>resolveSpacing([1, 2.5]) // {resolveSpacing([1, 2.5])}</li>
     </HoneyBox>
   );

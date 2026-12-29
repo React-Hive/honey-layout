@@ -6,11 +6,12 @@ import type { HoneyEffect } from '../../../types';
 
 const hoverableEffect: HoneyEffect =
   () =>
-  ({ theme: { colors } }) => css`
-    &:hover {
-      background-color: ${colors.neutral.coralRed};
-    }
-  `;
+  ({ theme: { colors } }) =>
+    css`
+      &:hover {
+        background-color: ${colors.neutral.coralRed};
+      }
+    `;
 
 export const HoneyEffectsBasicExample = () => {
   return (

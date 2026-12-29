@@ -56,21 +56,24 @@ export const honeyVisibilityTransitionEffect: HoneyEffect<
   HoneyVisibilityTransitionEffectContextProps
 > =
   ({ durationMs, timingFunction = 'ease-in-out', extraProperties = [], activeClassName }) =>
-  ({ active = false }) => css`
-    opacity: ${active ? 1 : 0};
-    visibility: ${active ? 'visible' : 'hidden'};
-
-    transition-property: ${['opacity', 'visibility', ...extraProperties].join(', ')};
-    transition-duration: ${durationMs}ms;
-    transition-timing-function: ${Array.isArray(timingFunction)
-      ? timingFunction.join(', ')
-      : timingFunction};
-
-    ${activeClassName &&
+  ({ active = false }) =>
     css`
-      &.${activeClassName} {
-        opacity: 1;
-        visibility: visible;
+      opacity: ${active ? 1 : 0};
+      visibility: ${active ? 'visible' : 'hidden'};
+
+      transition-property: ${['opacity', 'visibility', ...extraProperties].join(', ')};
+      transition-duration: ${durationMs}ms;
+      transition-timing-function: ${
+        Array.isArray(timingFunction) ? timingFunction.join(', ') : timingFunction
+      };
+
+      ${
+        activeClassName &&
+        css`
+          &.${activeClassName} {
+            opacity: 1;
+            visibility: visible;
+          }
+        `
       }
-    `}
-  `;
+    `;

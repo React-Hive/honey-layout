@@ -39,7 +39,7 @@ export const HoneyContextMenuBasicExample = () => {
               {
                 id: 'option-2-3-1',
                 label: 'Option 2-3-1',
-                onClick: ({ context }) => {
+                onClick: () => {
                   //
                 },
               },

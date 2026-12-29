@@ -9,7 +9,8 @@ import type { HoneyStatusContentProps } from '../HoneyStatusContent';
 import type { HoneyListStyledProps } from './HoneyListStyled';
 
 export interface HoneyListProps<Item extends HoneyListItem>
-  extends FastOmit<HoneyListStyledProps, 'children'>,
+  extends
+    FastOmit<HoneyListStyledProps, 'children'>,
     HoneyListGenericProps<Item>,
     HoneyStatusContentProps {}
 

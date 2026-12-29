@@ -136,5 +136,7 @@ export type HoneyPrefixedCssProperty<
  * ```
  */
 export type HoneyPrefixedCssProperties = {
-  [CSSProperty in keyof CSS.Properties as HoneyPrefixedCssProperty<CSSProperty>]?: HoneyCssPropertyValue<CSSProperty>;
+  [
+    CSSProperty in keyof CSS.Properties as HoneyPrefixedCssProperty<CSSProperty>
+  ]?: HoneyCssPropertyValue<CSSProperty>;
 };
