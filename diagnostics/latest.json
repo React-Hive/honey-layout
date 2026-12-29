@@ -5,12 +5,12 @@
   "symbols": 309780,
   "types": 116985,
   "instantiations": 1065940,
-  "memoryUsed": 156049408,
-  "memoryAllocs": 2751782,
-  "configTime": 0.004,
-  "parseTime": 0.12,
-  "bindTime": 0.027,
-  "checkTime": 0.803,
-  "emitTime": 0.071,
-  "totalTime": 1.036
+  "memoryUsed": 156075008,
+  "memoryAllocs": 2750778,
+  "configTime": 0.002,
+  "parseTime": 0.365,
+  "bindTime": 0.038,
+  "checkTime": 2.724,
+  "emitTime": 0.069,
+  "totalTime": 3.272
 }
