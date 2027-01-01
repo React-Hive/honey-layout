@@ -196,9 +196,24 @@ export const applyBreakpointStyles =
   };
 
 /**
+ * Whether the screen is held upright.
+ *
+ * Not every browser has the Screen Orientation API - Safari has it since 16.4, and some browsers
+ * inside other apps do not - so without it the window being taller than it is wide says it.
+ */
+const resolveIsPortrait = (): boolean => {
+  const orientation = window.screen.orientation as ScreenOrientation | undefined;
+
+  return orientation
+    ? orientation.type === 'portrait-primary' || orientation.type === 'portrait-secondary'
+    : window.innerHeight >= window.innerWidth;
+};
+
+/**
  * Resolves the current screen state based on the window's dimensions and the breakpoints provided in the theme.
  *
- * This function evaluates the current orientation (portrait or landscape) by checking the screen's orientation type.
+ * This function evaluates the current orientation (portrait or landscape) by checking the screen's orientation type,
+ * or the window's dimensions in a browser that does not tell it.
  * It then compares the window's width against the theme-defined breakpoints to determine the active breakpoint
  * (e.g., xs, sm, md, lg, xl). If no breakpoints are provided, it returns a default state with all breakpoints set to false.
  *
@@ -217,11 +232,7 @@ export const applyBreakpointStyles =
 export const resolveScreenState = (
   breakpoints: Partial<HoneyBreakpoints> | undefined,
 ): HoneyScreenState => {
-  const orientationType = window.screen.orientation.type;
-
-  const isPortrait =
-    orientationType === 'portrait-primary' || orientationType === 'portrait-secondary';
-
+  const isPortrait = resolveIsPortrait();
   const isLandscape = !isPortrait;
 
   if (!breakpoints) {

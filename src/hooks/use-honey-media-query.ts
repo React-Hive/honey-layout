@@ -67,14 +67,17 @@ export const useHoneyMediaQuery = (
 
     window.addEventListener('resize', handleResize);
 
-    window.screen.orientation.addEventListener('change', handleResize);
+    // Not in every browser - without it, turning the device is told by `resize` alone
+    const orientation = window.screen.orientation as ScreenOrientation | undefined;
+
+    orientation?.addEventListener('change', handleResize);
 
     return () => {
       handleResize.cancel();
 
       window.removeEventListener('resize', handleResize);
 
-      window.screen.orientation.removeEventListener('change', handleResize);
+      orientation?.removeEventListener('change', handleResize);
     };
   }, []);
 

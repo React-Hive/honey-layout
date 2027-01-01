@@ -91,3 +91,56 @@ describe('[useHoneyMediaQuery]: screen state identity', () => {
     expect(onRender.mock.calls[1][0]).toMatchObject({ isPortrait: false, isLandscape: true });
   });
 });
+
+describe('[useHoneyMediaQuery]: a browser without the Screen Orientation API', () => {
+  const { orientation } = window.screen;
+  const { innerHeight } = window;
+
+  const setOrientation = (value: ScreenOrientation | undefined) => {
+    Object.defineProperty(window.screen, 'orientation', {
+      configurable: true,
+      writable: true,
+      value,
+    });
+  };
+
+  const setWindowHeight = (value: number) => {
+    Object.defineProperty(window, 'innerHeight', {
+      configurable: true,
+      writable: true,
+      value,
+    });
+  };
+
+  beforeEach(() => {
+    setOrientation(undefined);
+    setWindowHeight(800);
+    resizeWindow(400);
+  });
+
+  afterEach(() => {
+    setOrientation(orientation);
+    setWindowHeight(innerHeight);
+  });
+
+  it('should read the orientation from the window, and again once the device is turned', () => {
+    const onRender = vitest.fn();
+
+    const { unmount } = customRender(<ScreenStateConsumer onRender={onRender} />);
+
+    expect(onRender).toHaveBeenLastCalledWith(
+      expect.objectContaining({ isPortrait: true, isLandscape: false }),
+    );
+
+    act(() => {
+      setWindowHeight(400);
+      resizeWindow(800);
+    });
+
+    expect(onRender).toHaveBeenLastCalledWith(
+      expect.objectContaining({ isPortrait: false, isLandscape: true }),
+    );
+
+    expect(unmount).not.toThrow();
+  });
+});

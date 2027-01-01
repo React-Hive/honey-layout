@@ -1,16 +1,16 @@
 {
   "files": 588,
-  "lines": 191313,
-  "identifiers": 164755,
-  "symbols": 309774,
-  "types": 116981,
-  "instantiations": 1065872,
-  "memoryUsed": 156172288,
-  "memoryAllocs": 2755647,
+  "lines": 191327,
+  "identifiers": 164766,
+  "symbols": 274069,
+  "types": 97087,
+  "instantiations": 916749,
+  "memoryUsed": 142858240,
+  "memoryAllocs": 2457690,
   "configTime": 0.001,
-  "parseTime": 0.038,
-  "bindTime": 0.007,
-  "checkTime": 0.238,
-  "emitTime": 0.025,
-  "totalTime": 0.311
+  "parseTime": 0.035,
+  "bindTime": 0.006,
+  "checkTime": 0.239,
+  "emitTime": 0.011,
+  "totalTime": 0.294
 }
